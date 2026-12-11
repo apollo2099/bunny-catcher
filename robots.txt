@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://apollo2099.github.io/bunny-catcher/sitemap.xml
+Sitemap: https://games.toolkitpal.com/bunny-catcher/sitemap.xml

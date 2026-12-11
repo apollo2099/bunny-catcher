@@ -7,8 +7,8 @@
 ## ▶️ 怎么玩
 
 - 直接用浏览器打开 `play.html`（`index.html` 是游戏首页）
-- 在线首页：中文 https://apollo2099.github.io/bunny-catcher/ · English https://apollo2099.github.io/bunny-catcher/en.html
-- 直接开玩：https://apollo2099.github.io/bunny-catcher/play.html
+- 在线首页：中文 https://games.toolkitpal.com/bunny-catcher/ · English https://games.toolkitpal.com/bunny-catcher/en.html
+- 直接开玩：https://games.toolkitpal.com/bunny-catcher/play.html
 
 | 操作 | 电脑 | 手机 / 平板 |
 |---|---|---|
