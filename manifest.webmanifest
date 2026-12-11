@@ -1,0 +1,24 @@
+{
+ "name": "抓兔子大作战 Bunny Catcher",
+ "short_name": "抓兔子",
+ "description": "救助流浪兔的儿童网页小游戏",
+ "start_url": "./play.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#ffe2f0",
+ "theme_color": "#ff8fb8",
+ "lang": "zh-CN",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

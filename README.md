@@ -6,8 +6,9 @@
 
 ## ▶️ 怎么玩
 
-- 直接用浏览器打开 `index.html`
-- 或者访问在线版：https://apollo2099.github.io/bunny-catcher/
+- 直接用浏览器打开 `play.html`（`index.html` 是游戏首页）
+- 在线首页：中文 https://apollo2099.github.io/bunny-catcher/ · English https://apollo2099.github.io/bunny-catcher/en.html
+- 直接开玩：https://apollo2099.github.io/bunny-catcher/play.html
 
 | 操作 | 电脑 | 手机 / 平板 |
 |---|---|---|
@@ -32,6 +33,8 @@
 - 🧮 动脑小问题 · 🎨 贴纸册 · 📷 相册 · 🏠 装饰救助站
 - 👫 双人同屏比赛
 - 👨‍👩‍👧 家长设置：年龄段、温柔模式、休息提醒、每日时长限制、多玩家存档
+- 🌐 中英双语：游戏内 ⚙️ 设置或首页一键切换
+- 📜 七日冒险：每玩一天解锁新的 3 个目标，第 3 / 5 / 7 天送专属装扮
 
 ## 💾 存档
 
