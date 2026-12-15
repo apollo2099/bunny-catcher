@@ -449,12 +449,12 @@ table.egprob{width:100%;border-collapse:collapse;font-size:13.5px;color:#4a3446}
 
 <div class="overlay" id="profOv"><div class="card">
   <h1>🐰 抓兔子大作战 🥕</h1>
-  <div style="text-align:center;margin:2px 0 6px"><div data-noi18n class="langsw"><button data-setlang="zh">中文</button><button data-setlang="en">English</button></div></div>
+  <div style="text-align:center;margin:2px 0 6px"><div data-noi18n class="langsw"><button data-setlang="en">English</button><button data-setlang="zh">中文</button></div></div>
   <p style="text-align:center;font-weight:800;color:#8a5a78">👇 点一点你的头像，开始玩吧！</p>
   <div class="pgridc" id="profGrid"></div>
   <p id="profHint" style="text-align:center;font-size:12.5px;color:#c0563a"></p>
   <div><button class="go" id="vsOpenBtn" style="background:linear-gradient(#ffc4da,#8fc6ff);box-shadow:0 5px 0 #8a78c8">👫 双人比赛</button></div>
-  <a id="homeLink" href="./" onclick="if(window.I18N&&I18N.en)this.href='./?lang=en'" style="display:inline-block;margin-top:10px;font-size:13px;font-weight:800;color:#a0507a;text-decoration:none">🏠 返回游戏首页</a> <a id="portalLink" href="https://games.toolkitpal.com/" style="display:inline-block;margin-top:10px;margin-left:10px;font-size:13px;font-weight:800;color:#a0507a;text-decoration:none">🎮 更多游戏</a>
+  <a id="homeLink" href="./" onclick="if(!(window.I18N&&I18N.en))this.href='zh.html'" style="display:inline-block;margin-top:10px;font-size:13px;font-weight:800;color:#a0507a;text-decoration:none">🏠 返回游戏首页</a> <a id="portalLink" href="https://games.toolkitpal.com/" onclick="if(!(window.I18N&&I18N.en))this.href='https://games.toolkitpal.com/zh.html'" style="display:inline-block;margin-top:10px;margin-left:10px;font-size:13px;font-weight:800;color:#a0507a;text-decoration:none">🎮 更多游戏</a>
   <div><button class="go alt" id="profImport">📥 导入存档码</button> <button class="go alt" id="profParent">👨‍👩‍👧 家长设置</button></div>
 </div></div>
 
@@ -516,7 +516,7 @@ table.egprob{width:100%;border-collapse:collapse;font-size:13.5px;color:#4a3446}
   <div class="phead"><h2>⚙️ 设置与存档</h2><button class="x" data-act="close">✕</button></div>
   <div class="sec">玩家</div>
   <div style="display:flex;align-items:center;gap:10px;justify-content:center"><span id="setProf" style="font-weight:900;font-size:16px"></span><button class="sbtn green" data-act="profSwitch">🔄 切换玩家</button> <button class="sbtn" data-act="vsOpen" style="background:linear-gradient(#ffc4da,#8fc6ff);color:#fff">👫 双人比赛</button></div>
-  <div class="sec" data-noi18n>🌐 Language / 语言</div><div><div data-noi18n class="langsw"><button data-setlang="zh">中文</button><button data-setlang="en">English</button></div></div>
+  <div class="sec" data-noi18n>🌐 Language / 语言</div><div><div data-noi18n class="langsw"><button data-setlang="en">English</button><button data-setlang="zh">中文</button></div></div>
   <div class="sec">声音</div>
   <div><button class="sbtn blue" data-act="tgMusic" id="setMusic">🎵 背景音乐：开</button> <button class="sbtn blue" data-act="tgSound" id="setSound">🔊 音效：开</button></div>
   <div class="sec">存档码（备份 / 换浏览器 / 换电脑）</div>
