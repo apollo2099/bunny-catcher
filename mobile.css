@@ -1,0 +1,101 @@
+#phoneMenu,#phoneLens,#thumbPad {display:none}
+#wrap.phone {
+  --edge:10px;
+  --base:calc(16px + env(safe-area-inset-bottom));
+  height:100dvh;min-height:0;
+}
+.phone .card {max-height:91dvh;overflow:auto}
+.phone #hudTL {left:var(--edge);top:10px;gap:10px}
+.phone .lvl {height:44px;gap:4px}
+.phone .xpBar {width:clamp(66px,21vw,110px)}
+.phone .xpTxt {font-size:10px}
+.phone #hudTR {
+  right:var(--edge);top:10px;flex-direction:row;align-items:center;gap:6px;
+}
+.phone .res {min-width:0;padding:4px 6px;font-size:12px;gap:3px}
+.phone .res:nth-child(2),.phone:not(.toolsOpen) #profPill,
+.phone:not(.toolsOpen) .menu,.phone .mini {display:none}
+.phone #phoneMenu,.phone #phoneLens {display:flex;font-size:24px}
+.phone #phoneLens {position:absolute;right:0;top:54px}
+.phone #phoneMenu {background:linear-gradient(#ffaccb,#f75b9d);box-shadow:0 4px #cb457b}
+.phone:has(.mb.hl) #phoneMenu,.phone:has(.dot:not([hidden])) #phoneMenu::after {
+  box-shadow:0 0 0 3px #ffe763,0 4px #cb457b;
+}
+.phone:has(.dot:not([hidden])) #phoneMenu::after {
+  content:"";position:absolute;top:-2px;right:0;width:9px;height:9px;border-radius:50%;background:#ff405c;
+}
+.phone #questCard {width:min(281px,calc(100vw - 77px));max-width:none;pointer-events:auto;cursor:pointer}
+.phone:not(.questOpen) #questCard {
+  display:flex;align-items:center;gap:6px;padding:5px 8px;min-height:44px;
+}
+.phone:not(.questOpen) :is(.qhead,.qrw) {display:none}
+.phone:not(.questOpen) .qtx {
+  white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px;flex:1;
+}
+.phone:not(.questOpen) .qtx::before {content:"📜 "}
+.phone:not(.questOpen) .qbar {flex:none;width:54px;height:18px;margin:0}
+.phone:not(.questOpen) #questCard::after {content:"⌄";color:#b7457e}
+.phone.questOpen #questCard {z-index:7}
+.phone.toolsOpen .menu {
+  position:absolute;right:0;top:110px;display:grid;grid-template-columns:repeat(5,44px);
+  gap:11px;max-width:none;padding:14px;border-radius:23px;background:#fffbf7;
+  box-shadow:0 6px 18px #45214a44;pointer-events:auto;z-index:8;
+}
+.phone .menu .mb {width:44px;height:44px}
+.phone.toolsOpen #profPill {position:absolute;top:250px;left:0;max-width:135px;overflow:hidden}
+.phone.toolsOpen .mini {display:block;top:260px;right:10px;left:auto;bottom:auto;width:145px;height:auto}
+.phone #evBanner {top:119px;width:96%;font-size:12px}
+.phone:not(.toolsOpen) .evl.sm,.phone.toolsOpen :is(#kidBubble,#toast),.phone.questOpen :is(#kidBubble,#evBanner) {display:none}
+.phone.toolsOpen #evBanner {top:330px}
+.phone #kidBubble {top:158px;width:max-content;max-width:86%;font-size:13px;padding:5px 10px}
+.phone #toast {top:31%;width:max-content;font-size:17px}
+.phone #thumbPad {
+  display:grid;place-items:center;position:absolute;bottom:var(--base);left:18px;
+  pointer-events:none;width:98px;height:98px;border:3px solid #ffffffb0;border-radius:50%;
+  background:#53367528;box-shadow:inset 0 2px 6px #45247033;
+}
+.phone #thumbPad::before {
+  content:"";width:43px;height:43px;background:linear-gradient(#fff,#e7d9ff);
+  border:3px solid white;box-shadow:0 4px #8263ba99;border-radius:50%;
+}
+.phone .btns {flex-direction:row-reverse;align-items:center;gap:13px;bottom:calc(var(--base) + 9px);right:14px}
+.phone #btnGrab {width:68px;height:68px;font-size:30px}
+.phone #btnBone {width:54px;height:54px;font-size:23px}
+.phone #hudBC {bottom:calc(var(--base) + 88px);right:12px;left:auto;transform:none;flex-direction:column-reverse}
+.phone .bag {font-size:13px;padding:3px 9px}
+.phone #tutBox {bottom:calc(var(--base) + 127px);font-size:13px;line-height:1.35;padding:7px 9px;gap:6px;border-width:3px}
+.phone #tutBox .av {font-size:25px}
+.phone #tutSkip {min-height:44px}
+.phone #petBox {bottom:calc(var(--base) + 110px)}
+.phone.northEdge:not(.toolsOpen) #hudTL {top:calc(100% - var(--base) - 238px)}
+.phone.northEdge:not(.toolsOpen) .lvl,.phone.northEdge:not(.toolsOpen):has(#tutBox:not([hidden])) #questCard {display:none}
+.phone.northEdge:not(.toolsOpen) :is(#kidBubble,#evBanner) {display:none}
+.phone.southEdge #tutBox {top:122px;bottom:auto}
+.phone.southEdge:not(.toolsOpen) :is(#kidBubble,#evBanner) {display:none}
+.phone .evl {max-width:100%;white-space:normal;font-size:12px}
+.phone.toolsOpen #tutBox {visibility:hidden}
+@media(max-width:370px){
+  .phone .xpBar {display:none}
+  .phone .res {padding:3px 5px}
+}
+@media(max-height:550px) and (orientation:landscape){
+  .phone #questCard {position:absolute;left:144px;top:0;width:min(275px,calc(100vw - 400px))}
+  .phone #phoneLens {top:55px}
+  .phone.toolsOpen .menu {top:54px;right:51px}
+  .phone.toolsOpen #profPill {top:58px}
+  .phone.toolsOpen .mini {top:116px;width:125px;left:10px}
+  .phone #evBanner {top:64px}
+  .phone.toolsOpen #evBanner {top:196px;max-width:55%}
+  .phone.northEdge:not(.toolsOpen) #hudTL {top:auto;bottom:76px}
+  .phone.southEdge #tutBox {top:68px}
+  .phone #kidBubble {top:89px;max-width:58%}
+  .phone #tutBox {bottom:var(--base);width:min(430px,calc(100vw - 330px))}
+  .phone #tutBox .av {display:none}
+  .phone #hudBC {bottom:calc(var(--base) + 87px)}
+}
+@media(max-height:550px) and (max-width:610px) and (orientation:landscape){
+  .phone #questCard {left:0;top:48px;position:absolute;width:200px}
+  .phone #tutBox {width:calc(100vw - 280px);font-size:11px;left:46%}
+  .phone.toolsOpen #questCard {visibility:hidden}
+  .phone.northEdge:not(.toolsOpen) #hudTL {bottom:205px}
+}

@@ -408,7 +408,7 @@ table.egprob{width:100%;border-collapse:collapse;font-size:13.5px;color:#4a3446}
 #mbAdv{background:linear-gradient(#fff0b8,#ffc93c)!important;box-shadow:0 3px 0 #d69a10!important}
 @media (max-width:640px),(pointer:coarse){.langsw button{min-height:38px;padding:6px 10px}.mb{width:40px;height:40px;font-size:18px}.go{min-height:42px}.go.alt{padding:10px 22px}.btn.sm{width:44px;height:44px}}
 @media (max-height:479px){html,body{overflow-y:auto}}
-</style></head>
+</style><link rel="stylesheet" href="mobile.css"></head>
 <body>
 <div id="wrap">
 <canvas id="cv"></canvas>
@@ -669,6 +669,7 @@ function start(){walk();mo.observe(document.body,{childList:true,subtree:true,ch
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
 })();
 </script>
+<script src="mobile.js"></script>
 <script>
 (function(){
 'use strict';
@@ -676,8 +677,8 @@ const cv=document.getElementById('cv');const mainCtx=cv.getContext('2d');let ctx
 const mini=document.getElementById('mini'),mctx=mini.getContext('2d');
 const $=function(id){return document.getElementById(id);};
 let VW=800,VH=600,DPR=1,ZOOM=1;
-function resize(){DPR=Math.min(1.5,window.devicePixelRatio||1);VW=cv.clientWidth||800;VH=cv.clientHeight||600;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);ZOOM=Math.max(0.5,Math.min(1.1,Math.min(VW/1000,VH/700)*1.05));}
-window.addEventListener('resize',resize);resize();
+function resize(){phoneUI.sync(VS);DPR=Math.min(1.5,window.devicePixelRatio||1);VW=cv.clientWidth||800;VH=cv.clientHeight||600;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);ZOOM=phoneUI.active?Math.max(VH/WORLD.h,phoneUI.zoom(VW,VH)):Math.max(0.5,Math.min(1.1,Math.min(VW/1000,VH/700)*1.05));}
+window.addEventListener('resize',resize);
 
 const rnd=function(a,b){return a+Math.random()*(b-a);};
 const clamp=function(v,a,b){return v<a?a:v>b?b:v;};
@@ -688,6 +689,7 @@ const esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&'
 
 /* ================= DATA ================= */
 const WORLD={w:6400,h:1800};
+resize();
 const AREAS=[
  {x0:0,x1:1300,title:'蘑菇村',cost:0,ground:'#b9dca0',ground2:'#aed295'},
  {x0:1300,x1:2150,title:'花溪谷',cost:400,ground:'#c4e5c8',ground2:'#b7dcbc'},
@@ -991,8 +993,13 @@ window.addEventListener('keydown',function(e){
 window.addEventListener('keyup',function(e){if(VS&&vsKey(e,false))return;const dr=dirOf(e);if(dr)dirT[dr]=0;keys[(e.key||'').toLowerCase()]=false;});
 window.addEventListener('blur',clearKeys);
 document.addEventListener('visibilitychange',function(){if(document.hidden)clearKeys();});
-cv.addEventListener('pointerdown',function(e){if(VS){vsPtr(e,'down');return;}joy.on=true;joy.t0=performance.now();joy.id=e.pointerId;joy.sx=joy.x=e.offsetX;joy.sy=joy.y=e.offsetY;try{cv.setPointerCapture(e.pointerId);}catch(_){}});
-cv.addEventListener('pointermove',function(e){if(VS){vsPtr(e,'move');return;}if(joy.on&&e.pointerId===joy.id){joy.x=e.offsetX;joy.y=e.offsetY;}});
+cv.addEventListener('pointerdown',function(e){if(VS){vsPtr(e,'down');return;}
+ // Keep the movement thumb in control while the other taps to catch.
+ if(phoneUI.active&&joy.on){e.stopImmediatePropagation();tryPerfect();return;}
+ joy.on=true;joy.t0=performance.now();joy.id=e.pointerId;joy.sx=joy.x=e.offsetX;joy.sy=joy.y=e.offsetY;
+ if(phoneUI.active&&!KR.place)phoneUI.start(joy,e);
+ try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+cv.addEventListener('pointermove',function(e){if(VS){vsPtr(e,'move');return;}if(joy.on&&e.pointerId===joy.id){joy.x=e.offsetX;joy.y=e.offsetY;if(phoneUI.active)phoneUI.drag(joy);}});
 function endJoy(e){if(VS){vsPtr(e,'up');return;}if(e.pointerId===joy.id){joy.on=false;if(e.type==='pointerup'&&performance.now()-(joy.t0||0)<300&&Math.hypot(joy.x-joy.sx,joy.y-joy.sy)<14)tryPerfect();}}
 cv.addEventListener('pointerup',endJoy);cv.addEventListener('pointercancel',endJoy);
 $('btnBone').addEventListener('click',throwBone);
@@ -1241,7 +1248,7 @@ function update(dt){
  // the most recently pressed key wins on each axis, so a stuck key can never cancel the opposite direction
  if(dirT.left||dirT.right)mx=dirT.right>dirT.left?1:-1;
  if(dirT.up||dirT.down)my=dirT.down>dirT.up?1:-1;
- if(joy.on){const dx=joy.x-joy.sx,dy=joy.y-joy.sy,l=Math.hypot(dx,dy);if(l>8){mx=dx/Math.max(l,60);my=dy/Math.max(l,60);}}
+ if(joy.on){const dx=joy.x-joy.sx,dy=joy.y-joy.sy,l=Math.hypot(dx,dy);if(l>8){const radius=phoneUI.active?40:60;mx=dx/Math.max(l,radius);my=dy/Math.max(l,radius);}}
  const ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml;}
  const spd=egSpeed()*puSpeedMul()*(p.stun>0?0:1)*(p.slowT>0?.55:1)*(1-Math.min(.3,p.bag.length*.012));
  if(p.stun>0)p.stun-=dt;
@@ -1494,6 +1501,8 @@ function draw(){
  const fpx=CAMF?CAMF.x:p.x,fpy=CAMF?CAMF.y:p.y;
  const tx=clamp(fpx-vw/2,0,Math.max(0,WORLD.w-vw)),ty=clamp(fpy-vh/2,0,Math.max(0,WORLD.h-vh));
  const ck=CAMF?.08:.15;camX+=(tx-camX)*ck;camY+=(ty-camY)*ck;
+ // A wider view can move the map edge inside the previous camera bounds.
+ if(phoneUI.active){camX=clamp(camX,0,WORLD.w-vw);camY=clamp(camY,0,Math.max(0,WORLD.h-vh));}
  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#7fb6cf';ctx.fillRect(0,0,VW,VH);
  let sx=0,sy=0;if(G.shake>0){sx=rnd(-6,6);sy=rnd(-6,6);}
  ctx.setTransform(DPR*ZOOM,0,0,DPR*ZOOM,(-camX*ZOOM+sx)*DPR,(-camY*ZOOM+sy)*DPR);
@@ -1553,6 +1562,7 @@ function draw(){
  if(p.bag.length>=bagCap())drawArrow(nearestDrop(p),'#7fb8ea');else if(G.cash>=30)drawArrow(VS?CASH_P[VS.cur]:CASH,'#f6d76a');
  else if(G.ev.migOn){const mc=migCenter();if(mc)drawArrow(mc,'#ff9fc8');}
  const gdog=G.dogs.find(function(d){return d.T.special;});if(gdog)drawArrow(gdog,'#f6c84a',120);if(!VS)juiceArrows();
+ if(phoneUI.active)phoneUI.frame(joy.on,(p.y-camY)*ZOOM,VH);
  if(joy.on&&!VS){ctx.globalAlpha=.35;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(joy.sx,joy.sy,55,0,7);ctx.fill();ctx.globalAlpha=.7;const dx=joy.x-joy.sx,dy=joy.y-joy.sy,l=Math.min(55,Math.hypot(dx,dy)),a=Math.atan2(dy,dx);ctx.beginPath();ctx.arc(joy.sx+Math.cos(a)*l,joy.sy+Math.sin(a)*l,24,0,7);ctx.fill();ctx.globalAlpha=1;}
  if(!VS){fxDraw();juiceScreen();}
  kidDrawScreen();
@@ -2305,7 +2315,7 @@ function updateHUD(){
  const need=xpNeed(G.level);
  $('lvNum').textContent=G.level;$('xpFill').style.width=Math.min(100,G.xp/need*100)+'%';$('xpTxt').textContent=Math.floor(G.xp)+' / '+need;
  $('coinTxt').textContent=fmt(G.coins);$('boneTxt').textContent=G.bones;$('boneSmall').textContent=G.bones;$('adoptTxt').textContent=G.st.adopted;
- const cap=bagCap(),bb=$('bagBox'),full=G.p.bag.length>=cap;bb.textContent='🎒 背包 ('+G.p.bag.length+'/'+cap+')'+(full?' 满了！去卸货':'');bb.className='bag'+(full?' full':'');
+ const cap=bagCap(),bb=$('bagBox'),full=G.p.bag.length>=cap;bb.textContent=phoneUI.active&&!full?'🎒 '+G.p.bag.length+'/'+cap:'🎒 背包 ('+G.p.bag.length+'/'+cap+')'+(full?' 满了！去卸货':'');bb.className='bag'+(full?' full':'');
  const q=curQuest(),v=Math.min(questVal(q),q.n);
  const qIcon={caught:'🪢',delivered:'🏠',bagUps:'🎒',earned:'💰',unlocked:'🗺️',helpers:'🧢',calmed:'🥕',salon:'✂️',hospital:'🏥',adopted:'💕',level:'⭐',rare:'✨',gold:'🌟',groomed:'🎀',starUps:'⭐',gacha:'🥚',buildInv:'🏗️',stages:'🏗️',shiny:'✨',petLv:'🐾',shinyKinds:'✨',runAd:'💕',legend:'🌟'}[q.k]||'📜';
  const qno=G.quest<QUESTS.length?(G.quest+1)+' / '+QUESTS.length:q.eg?'进阶 '+(G.eg.q+1)+' / '+EG_Q.length:'挑战 '+(G.quest-QUESTS.length+1);
@@ -2475,7 +2485,7 @@ function tutEnterStep(){
  if(t.step===4&&G.cash<=0)G.cash=20;
  if(t.step===5){const pd=PADS[0],c=padCost(pd);if(G.coins<c){const gift=c-G.coins;G.coins+=gift;toast('🐰 导游送你 '+gift+'🪙，去升级吧！');}}
  $('mbCodex').classList.toggle('hl',t.step===6);
- const s=TUT[t.step];const txt=isYoung()?s.s:s.t;
+ const s=TUT[t.step];const txt=phoneUI.active?phoneUI.tips[t.step]:isYoung()?s.s:s.t;
  $('tutTxt').textContent=txt;$('tutStep').textContent='新手引导 '+(t.step+1)+'/'+TUT.length;$('tutBox').hidden=false;
  speak(txt);
 }
@@ -3962,7 +3972,7 @@ function vsBegin(){
  const a=VS.P[0].p,b=VS.P[1].p,base=vsBaseZoom();VS.z=base;
  VS.cam[0].x=clamp((a.x+b.x)/2-VW/base/2,0,WORLD.w);VS.cam[0].y=clamp((a.y+b.y)/2-VH/base/2,0,WORLD.h);
  CAMF=null;clearKeys();FXP.length=0;toastQ.length=0;running=false;paused=false;
- $('wrap').classList.add('vs');
+ $('wrap').classList.add('vs');resize();
  ['profOv','startOv','vsSetupOv','vsEndOv','vsPauseOv','pauseOv'].forEach(function(id){$(id).hidden=true;});
  $('vsHud').hidden=false;$('vsCount').hidden=false;$('vsCount').textContent='3';
  vsHud();beep(660,.1);return true;}
